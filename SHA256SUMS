@@ -1,18 +1,13 @@
-# jackedin.exe, jackedin.com, and jackedin.integrity are the Windows installer and zip copies.
-# A standalone Linux binary looks for the sidecar with its own filename plus .integrity.
+# jackedin.exe, jackedin.com, and jackedin.integrity are the Windows program files installed by JackedIN_1.4.0_x64-setup.exe (keep them together).
+# The .deb and .AppImage packages carry their own signed .integrity manifests. There is no MSI in 1.4.0.
 a97bceebdf0268fca1540b1dccaa52624fee99256dcef44e6193106b9d6d6fd2  EULA.txt
-14ee23cc6258e3e72ed593afddf95f653673d8abd37e89438863843f262fec30  JackedIN-Users-Guide.html
-bcabc4c085dc866b0bdfadadf9a0af14049a57829e7d7fd171c5e4dd153aa7a0  JackedIN-Users-Guide.md
-bbbe5fdfd22f98e7938b3910a2de18a01c25738cab31217dd80b22f94165c35f  JackedIN_1.3.1_amd64.deb
-cfa9f05a49793ee633a937eb3c1d83716cf45468de4d8226311456fc5be97d0f  JackedIN_1.3.1_x64-setup.exe
-06bd40f2072b3c1eafa705fd49fde1d3d6739123c34bc30aebeb887a0b130354  jackedin.com
-321b69c9f2f6704d8fa5bc5bbc52707d713e43d0a248a3851a3c72094c0ec3a4  jackedin.exe
-10e58dee066282af53da8e38b2c09875c2680ad9a4934e30df5503c52d00ec04  jackedin.integrity
-fa27c30797218bb8a4aa6954c61b84b3a6dddeff1ad3894540a6728f3fdf40d2  jackedin_1.3.1_linux_amd64.tar.gz
-fffa5fb989eff7c177edcf479a595811577561c1c28f5a17dd081d984bd2f541  jackedin_1.3.1_linux_x64
-8aad841d5e569cdace91b03ad9bd8fece5512e779de42185ea514cfa12239296  jackedin_1.3.1_linux_x64.integrity
-4c77e98e503d3ad03cadb6c082726f41c6dca1489dde19db53df797af6b66374  jackedin_1.3.1_windows_x64.zip
-e50afbd24eb1c07e3f011dbb2489a27337c9c69ed96043faeba7bd982d12168e  JackedIN_1.3.1_arm64.deb
-4f82a58fd65f0110a9b7fe538961db768929615e3584c4b126ad12ee523f421f  jackedin_1.3.1_linux_arm64.tar.gz
-536f3b4772490f881a8d7639734e0a0e204498a156428e0a746c9f80849fa9c6  jackedin-1.3.1-py3-none-any.whl
-9d63c42fe33dd4b194926dbf78bf60fa73350c7f49b45023abe51538589bd93e  nornir_jackedin-1.3.1-py3-none-any.whl
+80ed9eabcb694dfc6e542cda834fc2b0a0bd22f54527b00ec90a579ecb6a9666  JackedIN-Users-Guide.html
+f66b6f648d2ff7557c25209faf17aa2d9e9be072d316799ba12d00f0be6efe8a  JackedIN-Users-Guide.md
+3664f9692e2f0bb97b937d77e8c37b5d6954e40ef827c764ab38a0d23abd3a22  JackedIN_1.4.0_x64-setup.exe
+3037de8c81e263ba6951e51f9ea206fdbcfa39903737bd558e25ce9d2cacf569  jackedin.com
+2ea9f7e3e3fe8cdd050198065a89965921e7f20627fa33d7b569302c65e7bcba  jackedin.exe
+7e4bd2f2ef90485588428820e95dd373cad063acfc2a401204ff54aab2a035aa  jackedin.integrity
+1f43897db4fd24e21f6b4ea60680319c29515df4ef6fc1fd57d8a605fdfcb22d  JackedIN_1.4.0_amd64.deb
+bb6601e9982e11cf2e96f2c119646cfb6dbfbaddfb18f0ebc0574c2b9b5568b4  JackedIN_1.4.0_amd64.AppImage
+b68f1c7f28011ade2adbb1a1c455ef7c45d7126191da219d59713fd6c12b819e  JackedIN_1.4.0_arm64.deb
+3f0032245b6775d21c2034b398deb208c9fe08b4d324562707791e8b895cb498  JackedIN_1.4.0_arm64.AppImage

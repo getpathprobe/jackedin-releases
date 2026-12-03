@@ -14,16 +14,15 @@ Get the latest version from the [Releases page](https://github.com/getpathprobe/
 
 | Platform | File |
 |---|---|
-| Windows 10/11 x64 portable | `jackedin_1.3.1_windows_x64.zip` |
-| Windows 10/11 x64 installer | `JackedIN_1.3.1_x64-setup.exe` |
-| Debian/Ubuntu x86_64 | `JackedIN_1.3.1_amd64.deb` |
-| Linux x86_64 standalone binary | `jackedin_1.3.1_linux_x64` + `jackedin_1.3.1_linux_x64.integrity` (keep together) |
-| Linux x86_64 portable bundle | `jackedin_1.3.1_linux_amd64.tar.gz` (GUI, `jackedin-cli`, guide, examples) |
-| Raspberry Pi OS 64-bit (arm64) | `JackedIN_1.3.1_arm64.deb` |
-| Raspberry Pi OS 64-bit portable bundle | `jackedin_1.3.1_linux_arm64.tar.gz` (GUI, `jackedin-cli`, `.integrity`, guide, examples) |
+| Windows 10/11 x64 installer | `JackedIN_1.4.0_x64-setup.exe` (per-user, no admin rights needed) |
+| Windows 10/11 x64 program files | `jackedin.exe`, `jackedin.com`, `jackedin.integrity` (keep together) |
+| Debian/Ubuntu x86_64 | `JackedIN_1.4.0_amd64.deb` |
+| Linux x86_64 AppImage | `JackedIN_1.4.0_amd64.AppImage` |
+| Raspberry Pi OS 64-bit (arm64) | `JackedIN_1.4.0_arm64.deb` |
+| Raspberry Pi OS 64-bit AppImage | `JackedIN_1.4.0_arm64.AppImage` |
 | Python client / Nornir plugin (any OS) | `pip install jackedin nornir-jackedin` (PyPI 1.2.0; wheels on the 1.2.0 release) |
 
-New in 1.3.1: `license status` now shows the true build date on the `this release:` line. Licensing and everything else is unchanged from 1.3.0, which added batch mode (`jackedin fleet`). See `RELEASE_NOTES-1.3.1.md` and `RELEASE_NOTES-1.3.0.md`. The Raspberry Pi arm64 build of 1.3.1 is a `.deb` and a portable bundle; for a standalone Pi binary, use `jackedin` with its `jackedin.integrity` from the bundle (keep them together).
+New in 1.4.0: **post-quantum SSH you can see.** JackedIN supports the hybrid post-quantum key exchange `mlkem768x25519-sha256` (ML-KEM, the default in OpenSSH 10) and prefers it whenever the server offers it. A **Post-quantum** badge appears in the status bar and the session window. The new session info view shows the negotiated key exchange, cipher, MAC and host key. ECDH is now a fallback for gear without Curve25519, and older devices that still need legacy algorithms are marked with a **Legacy** badge. The desktop window now shows only the damaged-copy message and Quit for a modified copy, and the new arm64 AppImage starts correctly on Raspberry Pi OS. See `RELEASE_NOTES-1.4.0.md`. There is no MSI package. The Windows portable zip and the Linux portable bundles are not rebuilt for 1.4.0; they remain on the 1.3.1 release.
 
 Verify downloads with `SHA256SUMS`. Since 1.2.3 every program also checks itself against a signed `.integrity` manifest; keep it next to the program. A modified copy says "This copy is damaged or has been modified; re-download from getpathprobe.com."
 
@@ -32,18 +31,24 @@ Watch the tutorials on YouTube: https://www.youtube.com/@BeenThere.BuiltThat
 
 ## Install
 
-**Windows:** unzip `jackedin_1.3.1_windows_x64.zip` and run `jackedin.exe` (scripts use `jackedin.com`). No admin rights are needed. An installer is also available: `JackedIN_1.3.1_x64-setup.exe`. It is not code-signed, so SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
+**Windows:** run `JackedIN_1.4.0_x64-setup.exe`. It installs for the current user, so no admin rights are needed. Scripts use `jackedin.com`. The installer is not code-signed, so SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
 
 **Ubuntu / Debian:**
 ```sh
-sudo apt install ./JackedIN_1.3.1_amd64.deb
+sudo apt install ./JackedIN_1.4.0_amd64.deb
 jackedin --version
 ```
 
 **Raspberry Pi OS 64-bit:**
 ```sh
-sudo apt install ./JackedIN_1.3.1_arm64.deb
+sudo apt install ./JackedIN_1.4.0_arm64.deb
 jackedin --version
+```
+
+**AppImage (Linux x86_64 or Raspberry Pi OS 64-bit):**
+```sh
+chmod +x JackedIN_1.4.0_arm64.AppImage   # or JackedIN_1.4.0_amd64.AppImage
+./JackedIN_1.4.0_arm64.AppImage
 ```
 
 ## Python

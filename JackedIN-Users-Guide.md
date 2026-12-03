@@ -605,7 +605,7 @@ The config directory name is `jackedin`, from `brand.json`.
 
 ## Python
 
-A Python script can call the same `jackedin` command the terminal uses. That keeps one SSH engine, the dry-run that does not connect, and the YAML expect rules. Install it with `pip install jackedin`. The same 1.2.0 wheel is `pip install https://github.com/getpathprobe/jackedin-releases/releases/download/v1.2.0/jackedin-1.2.0-py3-none-any.whl`.
+A Python script can call the same `jackedin` command the terminal uses. That keeps one SSH engine, the dry-run that does not connect, and the YAML expect rules. Install the library with `pip install jackedin`. The Nornir plugin is `pip install nornir-jackedin`.
 
 Set `JACKEDIN_BIN` when the program is not on `PATH`. The examples use `192.0.2.10`, `router1`, and the user `netops`.
 
@@ -620,6 +620,8 @@ print(device.commit_confirmed(minutes=5).text)
 
 `dry_run` and `commit_confirmed` print a plan and do not connect. `run` and `connect` use `jackedin exec`. A saved session is `Jackedin.from_session("router1")`. SSH and Telnet default the user to `netops`. A serial session does not pass `--user` unless you set `username`. These basic library features are free.
 
+`Jackedin.batch` runs one command list on an inventory by calling `jackedin fleet`. That command is Pro. The licensed binary enforces it. The library does not run the commands itself.
+
 A password is `JACKEDIN_PASSWORD`, or the `password` argument, which the library writes to `--password-stdin`. It is not a command-line argument and it is not logged. Do not pass `--password`.
 
 Expect rules are a YAML string, `ExpectRule` values, or a list of dicts such as `{"command": "show version", "expect_match": "Version"}`. Anything else raises `UsageError`. `import jackedin` does not require pytest. The check helpers load when you use them.
@@ -630,7 +632,7 @@ Do not put `exit`, `logout`, or `quit` last when expect rules are set. The libra
 
 `JackedinDevice.send_config_set` on Junos runs `configure private`, then `rollback 0` and `exit`. The shared candidate is left clean and nothing is committed. `commit=True` uses `configure exclusive` and `commit confirmed`, then `rollback 0` and `exit` even when a command fails, so the exclusive lock is released. `rollback 0` after a successful commit confirmed reloads that commit and does not cancel the timer. Cisco `send_config_set` still uses `configure terminal` and `end`, and `commit=True` is refused because Cisco has no commit confirmed.
 
-`nornir-jackedin` registers a Nornir connection named `jackedin` and the tasks `jackedin_send_command`, `jackedin_send_config`, and `jackedin_commit_confirmed`. Nornir needs Python 3.10 or newer.
+`nornir-jackedin` registers a Nornir connection named `jackedin` and the tasks `jackedin_send_command`, `jackedin_send_config`, `jackedin_commit_confirmed`, and `jackedin_batch`. `jackedin_batch` calls `Jackedin.batch`. Nornir needs Python 3.10 or newer.
 
 `assert_matches` and the `jackedin_expect` pytest fixture check a captured config against an expect file. They do not open a session.
 

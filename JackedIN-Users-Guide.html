@@ -23,23 +23,62 @@ SFTP and SCP use `jackedin sftp put` and `jackedin sftp get`, and Copy file in t
 
 ## Install
 
+`jackedin --version` prints `1.4.1`.
+
+A new computer gets a 72-hour trial. One purchase is one license for one computer. The trial and the license are described under Trial and Paid license.
+
 ### Windows
 
-Unzip the Windows portable zip and run `jackedin.exe`. The user's guide files sit next to the executable. Scripts use `jackedin.com`, documented under Moving from plink. `jackedin --version` prints `1.2.3` when you run the console program.
+Run `JackedIN_1.4.1_x64-setup.exe`. That is the Windows installer. It is not Authenticode-signed, so SmartScreen may say “Windows protected your PC”. Choose **More info**, then **Run anyway**.
 
-Windows SmartScreen may say “Windows protected your PC” because the program is not signed. Choose **More info**, then **Run anyway**.
+The installer adds JackedIN to the Start menu. Scripts use `jackedin.com`, documented under Moving from plink. The end-user license is `LICENSE\EULA.txt` in the install folder. This guide is `docs\JackedIN-Users-Guide.md` in that same folder.
+
+Uninstall from Settings → Apps → Installed apps → JackedIN → Uninstall.
 
 The first time the window opens, on Windows or Linux, JackedIN shows the end-user license. Choose **I accept** to continue. **I do not accept** exits JackedIN and does not record acceptance. Acceptance is stored in settings.
 
 ### Linux
 
-Install the Ubuntu package:
+amd64 and arm64 each ship a `.deb` and an AppImage. The portable zip is linux x64 only: `jackedin_1.4.1_linux_x64.zip`.
+
+#### Debian package
 
 ```bash
-sudo apt install ./JackedIN_1.1.1_amd64.deb
+sudo apt install ./JackedIN_1.4.1_amd64.deb
 ```
 
-The package depends on WebKitGTK 4.1, GTK 3, Ayatana AppIndicator, iputils-ping, and traceroute (or iputils-tracepath). The command is `jackedin`. The user's guide is installed with the package resources (this file and the HTML copy).
+On arm64 the file is `JackedIN_1.4.1_arm64.deb`. The package name is `jacked-in`. It depends on WebKitGTK 4.1, GTK 3, Ayatana AppIndicator, iputils-ping, and traceroute (or iputils-tracepath).
+
+The command is `jackedin`. This guide is `/usr/lib/JackedIN/docs/JackedIN-Users-Guide.md`, with the HTML copy beside it. The end-user license is `/usr/lib/JackedIN/LICENSE/EULA.txt`.
+
+Uninstall:
+
+```bash
+sudo apt remove jacked-in
+```
+
+#### AppImage
+
+```bash
+chmod +x JackedIN_1.4.1_amd64.AppImage
+./JackedIN_1.4.1_amd64.AppImage
+```
+
+On arm64 the file is `JackedIN_1.4.1_arm64.AppImage`. Inside the AppImage the guide and the license use the same paths as the `.deb`: `usr/lib/JackedIN/docs/JackedIN-Users-Guide.md` and `usr/lib/JackedIN/LICENSE/EULA.txt`.
+
+Uninstall by deleting the AppImage file.
+
+#### Portable zip
+
+```bash
+unzip jackedin_1.4.1_linux_x64.zip
+cd jackedin-portable
+./jackedin --version
+```
+
+The zip contains `jackedin`, `jackedin-cli`, `jackedin.integrity`, this guide (`JackedIN-Users-Guide.md` and the HTML copy), and `LICENSE/EULA.txt`. Keep `jackedin.integrity` beside `jackedin`.
+
+Uninstall by deleting the `jackedin-portable` folder.
 
 ### macOS
 
@@ -102,7 +141,7 @@ Ctrl+Alt+T opens a tab. Ctrl+Tab and Ctrl+Shift+Tab move between tabs. Ctrl+Alt+
 
 ### SSH
 
-Choose SSH, type the host and user, and connect. A password, a private key (OpenSSH or PuTTY `.ppk`), or ssh-agent can authenticate. On Linux the agent is the socket in `SSH_AUTH_SOCK`. On Windows, Pageant and the Windows OpenSSH agent are used. Blank user, port, and key fields are filled from `~/.ssh/config` when the host matches, including one `ProxyJump`. Default key files are `~/.ssh/id_ed25519`, `id_ecdsa`, and `id_rsa`.
+Choose SSH, type the host and user, and connect. A password, a private key (OpenSSH or PuTTY `.ppk`), or ssh-agent can authenticate. On Linux the agent is the socket in `SSH_AUTH_SOCK`. On Windows, Pageant and the Windows OpenSSH agent are used. Blank user, port, and key fields are filled from `~/.ssh/config` when the host matches, including one `ProxyJump`. Default key files are `~/.ssh/id_ed25519`, `id_ecdsa`, and `id_rsa`. **Generate key pair** writes an ECDSA P-384 key to `~/.ssh/id_ecdsa` (or `id_ecdsa_jackedin` when that file already exists). Choose Ed25519 in the same control to write `id_ed25519` instead. OpenSSH's development tree changed `ssh-keygen`'s default to P-384 and moved `ecdsa-sha2-nistp384` up its signature list; the released OpenSSH 10.6p2 still defaults to Ed25519, and Ed25519 still works here. The command is `jackedin keygen`, with `--type ed25519` for the other key. An existing file is never overwritten. Older Cisco IOS and Junos still connect in legacy mode (SHA-1 Diffie-Hellman groups, CBC ciphers, hmac-sha1, and ssh-rsa). `--no-legacy-ssh` turns only those off.
 
 The first time a host is seen, a dialog titled **First time connecting to host:port** waits before the session continues. It shows the key type, the SHA256 fingerprint, and the MD5 fingerprint. **Trust and connect** saves the key. **Connect once** continues without saving it. **Cancel** stops. Enter chooses Trust and connect. Escape cancels. A changed host key opens a separate red warning with the old and new fingerprints. Cancel is the default. Replacing the saved key is a separate button. A recent connection created from the command line uses the same dialog. It does not keep the terminal’s `--trust-host-key` policy.
 
@@ -283,6 +322,7 @@ jackedin completions bash|zsh|powershell
 JACKEDIN_JSON=1, JACKEDIN_TIMEOUT, and JACKEDIN_LOG match --json, --timeout, and --log.
 jackedin --version           print the version and exit (no display needed)
 jackedin connect --host H [--user U] [--password P] [--key FILE] [--passphrase P]
+jackedin keygen [--type ecdsa|ed25519] [--path FILE] [--passphrase P]
 jackedin connect --host 192.0.2.10 --user lab --credential op://Lab/router1/password
 jackedin connect --host H --trust-host-key [--cmd 'show ver'] [--expect '#']
 --cmd runs on an SSH exec channel, so the login banner and the prompt are not included.
@@ -381,6 +421,17 @@ The first time a host is seen, a terminal asks [Y]es to save the key, [O]nce
 to connect without saving, or [N]o. --trust-host-key and --accept-new accept
 that new key without a prompt. A changed host key warns and cancels unless you
 answer y to replace it. --trust-host-key does not accept a changed host key.
+
+jackedin keygen writes a new user key. The default is ECDSA P-384, saved as
+~/.ssh/id_ecdsa, because OpenSSH's development tree (not yet a release; 10.6p2
+still defaults to Ed25519) changed ssh-keygen's default to P-384 and moved
+ecdsa-sha2-nistp384 up its signature list. --type ed25519 still writes an
+Ed25519 key as ~/.ssh/id_ed25519. If that default file already exists, the
+new key is id_ecdsa_jackedin or id_ed25519_jackedin. An existing file is
+never overwritten. The connection dialog's Generate key pair button offers
+the same choice, with P-384 selected. Older Cisco IOS and Junos still connect
+through legacy mode (SHA-1 Diffie-Hellman groups, CBC ciphers, hmac-sha1,
+and ssh-rsa). --no-legacy-ssh turns only those off.
 
 Connect, run, ping, and trace do not need a Pro flag. Scan follows the port scanner flag.
 Over HTTP, scan, wait, ping, trace, and the event stream follow the automation API flag.

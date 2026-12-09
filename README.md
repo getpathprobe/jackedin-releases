@@ -8,6 +8,8 @@ This repository contains **release binaries and documentation only**. Source cod
 
 Support: service@getpathprobe.com
 
+Follow: [X @BTBTchannel](https://x.com/BTBTchannel) · [YouTube: Been There, Built That](https://www.youtube.com/@BeenThere.BuiltThat)
+
 ## Download
 
 Get the latest version from the [Releases page](https://github.com/getpathprobe/jackedin-releases/releases/latest).

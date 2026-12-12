@@ -16,15 +16,15 @@ Get the latest version from the [Releases page](https://github.com/getpathprobe/
 
 | Platform | File |
 |---|---|
-| Windows 10/11 x64 installer | `JackedIN_1.4.1_x64-setup.exe` (per-user, no admin rights needed) |
-| Debian/Ubuntu x86_64 | `JackedIN_1.4.1_amd64.deb` |
-| Linux x86_64 AppImage | `JackedIN_1.4.1_amd64.AppImage` |
-| Linux x86_64 portable zip | `jackedin_1.4.1_linux_x64.zip` (`jackedin`, `jackedin-cli`, `jackedin.integrity`, guide, EULA) |
-| Raspberry Pi OS 64-bit (arm64) | `JackedIN_1.4.1_arm64.deb` |
-| Raspberry Pi OS 64-bit AppImage | `JackedIN_1.4.1_arm64.AppImage` |
+| Windows 10/11 x64 installer | `JackedIN_1.4.2_x64-setup.exe` (per-user, no admin rights needed) |
+| Debian/Ubuntu x86_64 | `JackedIN_1.4.2_amd64.deb` |
+| Linux x86_64 AppImage | `JackedIN_1.4.2_amd64.AppImage` |
+| Linux x86_64 portable zip | `jackedin_1.4.2_linux_x64.zip` (`jackedin`, `jackedin-cli`, `jackedin.integrity`, guide, EULA) |
+| Raspberry Pi OS 64-bit (arm64) | `JackedIN_1.4.2_arm64.deb` |
+| Raspberry Pi OS 64-bit AppImage | `JackedIN_1.4.2_arm64.AppImage` |
 | Python client / Nornir plugin (any OS) | `pip install jackedin nornir-jackedin` (PyPI 1.2.0; wheels on the 1.2.0 release) |
 
-New in 1.4.1: **runs on older Linux again.** The Linux packages need only glibc 2.34 or newer, so Ubuntu 22.04, Debian 12, Raspberry Pi OS Bookworm and Linux Mint 21 can run them (1.3.0 to 1.4.0 needed glibc 2.39). **Generate key pair** and `jackedin keygen` now default to ECDSA P-384, following OpenSSH's development tree; Ed25519 is still a choice and an existing key file is never overwritten. `jackedin exec` now recognizes a Junos prompt followed by a `{master:N}` role line. Every package includes the EULA at `LICENSE/EULA.txt`, and the Windows installer removes leftover files from older versions on install and uninstall. See `RELEASE_NOTES-1.4.1.md`. There is no MSI package and no Windows portable zip. 1.4.0 added post-quantum SSH session info (ML-KEM badge), an ECDH fallback and a Legacy badge; see `RELEASE_NOTES-1.4.0.md`.
+New in 1.4.2: **post-quantum TLS for license activation.** JackedIN's outbound HTTPS, including license activation, now offers the hybrid group X25519MLKEM768 first and falls back to X25519, and activation works either way. A scripted serial `connect` no longer presses Enter on its own, so an idle console sitting at a login prompt is not sent an empty login attempt (pass `--wake` only when Enter is safe). Tamper detection is stronger: a modified program is refused before `license status` can succeed. See `RELEASE_NOTES-1.4.2.md`. There is no MSI package and no Windows portable zip. 1.4.1 made the Linux packages run on glibc 2.34 or newer and defaulted new SSH keys to ECDSA P-384; see `RELEASE_NOTES-1.4.1.md`.
 
 Verify downloads with `SHA256SUMS`. Since 1.2.3 every program also checks itself against a signed `.integrity` manifest; keep it next to the program. A modified copy says "This copy is damaged or has been modified; re-download from getpathprobe.com."
 
@@ -33,29 +33,29 @@ Watch the tutorials on YouTube: https://www.youtube.com/@BeenThere.BuiltThat
 
 ## Install
 
-**Windows:** run `JackedIN_1.4.1_x64-setup.exe`. It installs for the current user, so no admin rights are needed. Scripts use `jackedin.com`. The installer is not code-signed, so SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
+**Windows:** run `JackedIN_1.4.2_x64-setup.exe`. It installs for the current user, so no admin rights are needed. Scripts use `jackedin.com`. The installer is not code-signed, so SmartScreen may say "Windows protected your PC": choose **More info**, then **Run anyway**.
 
 **Ubuntu / Debian:**
 ```sh
-sudo apt install ./JackedIN_1.4.1_amd64.deb
+sudo apt install ./JackedIN_1.4.2_amd64.deb
 jackedin --version
 ```
 
 **Raspberry Pi OS 64-bit:**
 ```sh
-sudo apt install ./JackedIN_1.4.1_arm64.deb
+sudo apt install ./JackedIN_1.4.2_arm64.deb
 jackedin --version
 ```
 
 **AppImage (Linux x86_64 or Raspberry Pi OS 64-bit):**
 ```sh
-chmod +x JackedIN_1.4.1_arm64.AppImage   # or JackedIN_1.4.1_amd64.AppImage
-./JackedIN_1.4.1_arm64.AppImage
+chmod +x JackedIN_1.4.2_arm64.AppImage   # or JackedIN_1.4.2_amd64.AppImage
+./JackedIN_1.4.2_arm64.AppImage
 ```
 
 **Portable zip (Linux x86_64):**
 ```sh
-unzip jackedin_1.4.1_linux_x64.zip
+unzip jackedin_1.4.2_linux_x64.zip
 cd jackedin-portable
 ./jackedin --version
 ```

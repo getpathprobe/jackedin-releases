@@ -23,13 +23,13 @@ SFTP and SCP use `jackedin sftp put` and `jackedin sftp get`, and Copy file in t
 
 ## Install
 
-`jackedin --version` prints `1.4.1`.
+`jackedin --version` prints `1.4.2`.
 
 A new computer gets a 72-hour trial. One purchase is one license for one computer. The trial and the license are described under Trial and Paid license.
 
 ### Windows
 
-Run `JackedIN_1.4.1_x64-setup.exe`. That is the Windows installer. It is not Authenticode-signed, so SmartScreen may say “Windows protected your PC”. Choose **More info**, then **Run anyway**.
+Run `JackedIN_1.4.2_x64-setup.exe`. That is the Windows installer. It is not Authenticode-signed, so SmartScreen may say “Windows protected your PC”. Choose **More info**, then **Run anyway**.
 
 The installer adds JackedIN to the Start menu. Scripts use `jackedin.com`, documented under Moving from plink. The end-user license is `LICENSE\EULA.txt` in the install folder. This guide is `docs\JackedIN-Users-Guide.md` in that same folder.
 
@@ -39,15 +39,15 @@ The first time the window opens, on Windows or Linux, JackedIN shows the end-use
 
 ### Linux
 
-amd64 and arm64 each ship a `.deb` and an AppImage. The portable zip is linux x64 only: `jackedin_1.4.1_linux_x64.zip`.
+amd64 and arm64 each ship a `.deb` and an AppImage. The portable zip is linux x64 only: `jackedin_1.4.2_linux_x64.zip`.
 
 #### Debian package
 
 ```bash
-sudo apt install ./JackedIN_1.4.1_amd64.deb
+sudo apt install ./JackedIN_1.4.2_amd64.deb
 ```
 
-On arm64 the file is `JackedIN_1.4.1_arm64.deb`. The package name is `jacked-in`. It depends on WebKitGTK 4.1, GTK 3, Ayatana AppIndicator, iputils-ping, and traceroute (or iputils-tracepath).
+On arm64 the file is `JackedIN_1.4.2_arm64.deb`. The package name is `jacked-in`. It depends on WebKitGTK 4.1, GTK 3, Ayatana AppIndicator, iputils-ping, and traceroute (or iputils-tracepath).
 
 The command is `jackedin`. This guide is `/usr/lib/JackedIN/docs/JackedIN-Users-Guide.md`, with the HTML copy beside it. The end-user license is `/usr/lib/JackedIN/LICENSE/EULA.txt`.
 
@@ -60,18 +60,18 @@ sudo apt remove jacked-in
 #### AppImage
 
 ```bash
-chmod +x JackedIN_1.4.1_amd64.AppImage
-./JackedIN_1.4.1_amd64.AppImage
+chmod +x JackedIN_1.4.2_amd64.AppImage
+./JackedIN_1.4.2_amd64.AppImage
 ```
 
-On arm64 the file is `JackedIN_1.4.1_arm64.AppImage`. Inside the AppImage the guide and the license use the same paths as the `.deb`: `usr/lib/JackedIN/docs/JackedIN-Users-Guide.md` and `usr/lib/JackedIN/LICENSE/EULA.txt`.
+On arm64 the file is `JackedIN_1.4.2_arm64.AppImage`. Inside the AppImage the guide and the license use the same paths as the `.deb`: `usr/lib/JackedIN/docs/JackedIN-Users-Guide.md` and `usr/lib/JackedIN/LICENSE/EULA.txt`.
 
 Uninstall by deleting the AppImage file.
 
 #### Portable zip
 
 ```bash
-unzip jackedin_1.4.1_linux_x64.zip
+unzip jackedin_1.4.2_linux_x64.zip
 cd jackedin-portable
 ./jackedin --version
 ```
@@ -465,7 +465,10 @@ A password in an imported file is not saved. It can be offered to the vault.
 When --file is a local file, backup stores that file. Otherwise backup connects with the saved session or credential, turns paging off, and stores show running-config (show configuration | display set on Junos). diff prints a unified diff.
 --baud-autosense tries 9600, 19200, 38400, 57600, and 115200. It is off unless set.
 --wake sends CR and break with backoff when a console stays quiet.
-A serial console still gets one CR after a short silence unless --no-wake.
+A serial console does not get an automatic CR. Pass --wake when the port
+is silent and you know Enter is safe. A CR is never sent at Username:,
+Password:, or login:, and it is not sent when nothing has been printed,
+because the switch may be waiting at a login prompt.
 --console-user and --console-password log in to a console server before the device.
 --audit FILE writes a local JSON line for each command: who, what, when, device, result.
 Passwords and one-time codes are not written there. --max-attempts caps login retries.
